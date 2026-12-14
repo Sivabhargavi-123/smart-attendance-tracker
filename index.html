@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Attendance Tracker</title>
+<meta name="claude:search" content="Welcome, login, registration and student profile screens for an attendance tracker in blue and white, with semester dates and required percentage. Design preview for students of any college; accounts are not connected yet.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#eef4ff;--ink:#10234a;--mute:#52648a;--blue:#1757d6;--on:#fff;--line:#c4d4f2;--bad:#c0293a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1426;--card:#15213b;--ink:#e8eefc;--mute:#a3b3d4;--blue:#7aa7ff;--on:#08142e;--line:#2d406a;--bad:#ff8c97;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1426;--card:#15213b;--ink:#e8eefc;--mute:#a3b3d4;--blue:#7aa7ff;--on:#08142e;--line:#2d406a;--bad:#ff8c97;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:24px 18px;display:grid;gap:24px}
+@media(min-width:760px){main{grid-template-columns:1fr 1fr;align-items:center;min-height:90vh;gap:48px}}
+h1{font-size:2.2rem;line-height:1.1;font-weight:800;margin:0 0 10px}
+p{margin:0;color:var(--mute)}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 8px 24px #1757d61a}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+button{font:600 1rem Figtree,system-ui,sans-serif;border-radius:12px;min-height:48px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.tabs button[aria-pressed="true"],.go{background:var(--blue);border-color:var(--blue);color:var(--on)}
+label{display:block;font-weight:600;margin:14px 0 4px}
+#profile{max-width:520px;margin:auto;padding:24px 18px}
+#profile h1{font-size:1.7rem}
+#profile .card{margin-top:16px}
+#profile h2{margin:24px 0 0;font-size:1.15rem}
+#pmsg{margin-top:12px;font-weight:600;color:var(--ink)}
+#pmsg.err{color:var(--bad)}
+select,input{width:100%;min-height:48px;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pw{display:flex;gap:6px}.pw button{flex:none;width:52px;display:grid;place-items:center;padding:0}
+.pw svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#show .off,#show[aria-pressed="true"] .on{display:none}
+#show[aria-pressed="true"] .off{display:block}
+.go{width:100%;margin-top:18px}
+.link{border:0;color:var(--blue);width:100%;margin-top:6px}
+#msg{margin-top:12px;font-weight:600;color:var(--ink)}
+#msg.err{color:var(--bad)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="auth">
+  <section>
+    <h1>Smart Attendance Tracker</h1>
+    <p>Manage your daily attendance and track your progress in every subject.</p>
+  </section>
+
+  <section class="card">
+    <div class="tabs">
+      <button type="button" data-mode="login">Log in</button>
+      <button type="button" data-mode="register">Create account</button>
+    </div>
+    <h2 id="title"></h2>
+    <form id="form" novalidate>
+      <div id="nameBox"><label for="name">Full name</label><input id="name" autocomplete="name"></div>
+      <label for="email">Email address</label><input id="email" type="email" autocomplete="email">
+      <div id="passBox">
+        <label for="pass">Password</label>
+        <div class="pw"><input id="pass" type="password"><button type="button" id="show" aria-label="Show password" aria-pressed="false"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div>
+      </div>
+      <div id="confirmBox"><label for="confirm">Confirm password</label><input id="confirm" type="password" autocomplete="new-password"></div>
+      <button class="go" id="go"></button>
+      <button type="button" class="link" id="forgot" data-mode="forgot">Forgot password?</button>
+      <button type="button" class="link" id="back" data-mode="login">Back to log in</button>
+      <p id="msg" aria-live="polite"></p>
+      <button type="button" class="link" id="preview">Preview profile setup (no account)</button>
+    </form>
+  </section>
+</main>
+<div id="profile" hidden>
+  <h1>Your profile</h1>
+  <p>Accounts aren’t connected yet, so you aren’t signed in and your password isn’t checked or saved. Profile details stay in this browser only.</p>
+  <form class="card" id="pform" novalidate>
+    <label for="fullName">Full name</label><input id="fullName" autocomplete="name">
+    <label for="roll">Roll number</label><input id="roll">
+    <label for="college">College</label><select id="college"></select>
+    <div id="otherCollegeBox"><label for="otherCollege">College name</label><input id="otherCollege"></div>
+    <label for="branch">Branch</label><select id="branch"></select>
+    <div id="otherBranchBox"><label for="otherBranch">Branch name</label><input id="otherBranch"></div>
+    <label for="year">Academic year</label><select id="year"></select>
+    <label for="sem">Semester</label><select id="sem"></select>
+    <h2>Semester settings</h2>
+    <label for="joined">Your college joining date</label><input id="joined" type="date">
+    <label for="semStart">Semester starting date</label><input id="semStart" type="date">
+    <label for="minPct">Minimum attendance required (%)</label><input id="minPct" type="number" inputmode="decimal" min="1" max="100" value="75">
+    <p>75% is only an example. Check your college’s rule. The app doesn’t verify it, and you can change it at any time.</p>
+    <button class="go" id="save">Save profile</button>
+    <p id="pmsg" aria-live="polite"></p>
+    <button type="button" class="link" id="leave">Back to log in</button>
+  </form>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const text = {login:['Welcome back','Log in'], register:['New student','Create account'], forgot:['Reset your password','Send reset link']};
+let mode = 'login';
+
+function setMode(m){
+  mode = m;
+  [$('title').textContent, $('go').textContent] = text[m];
+  $('nameBox').hidden = $('confirmBox').hidden = m !== 'register';
+  $('passBox').hidden = $('forgot').hidden = m === 'forgot';
+  $('forgot').hidden = m !== 'login';
+  $('back').hidden = m !== 'forgot';
+  $('passBox').hidden = m === 'forgot';
+  $('pass').autocomplete = m === 'register' ? 'new-password' : 'current-password';
+  $('pass').value = $('confirm').value = '';
+  $('pass').type = $('confirm').type = 'password';
+  eye(false);
+  $('msg').textContent = '';
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+
+function eye(visible){
+  $('pass').type = $('confirm').type = visible ? 'text' : 'password';
+  $('show').setAttribute('aria-pressed', visible);
+  $('show').setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+}
+$('show').onclick = () => eye($('pass').type === 'password');
+
+function problem(){
+  if (mode === 'register' && !$('name').value.trim()) return 'Enter your full name.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())) return 'Enter a valid email address.';
+  if (mode === 'forgot') return '';
+  if (!$('pass').value) return 'Enter your password.';
+  if (mode === 'register' && $('pass').value.length < 6) return 'Use at least 6 characters for the password.';
+  if (mode === 'register' && $('pass').value !== $('confirm').value) return 'The two passwords don’t match.';
+  return '';
+}
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const p = problem();
+  $('msg').className = p ? 'err' : '';
+  if (p) { $('msg').textContent = p; return; }
+  if (mode === 'forgot') { $('msg').textContent = 'Email address looks right. No reset email was sent because accounts aren’t connected yet.'; return; }
+  if (mode === 'register') $('fullName').value = $('name').value.trim();
+  $('pass').value = $('confirm').value = '';
+  $('pmsg').textContent = '';
+  $('msg').textContent = '';
+  show(true);
+};
+
+setMode('login');
+
+// Add more colleges here later.
+const COLLEGES = {
+  'G. Pulla Reddy Engineering College (GPREC), Kurnool': [
+    'Civil Engineering','Computer Science and Engineering','Computer Science and Engineering (AI and ML)',
+    'Computer Science and Engineering (Data Science)','Computer Science and Business Systems',
+    'Computer Science and Technology','Electrical and Electronics Engineering',
+    'Electronics and Communication Engineering','Mechanical Engineering']
+};
+const OTHER = 'Other', KEY = 'sat-profile';
+const FIELDS = ['fullName','roll','college','otherCollege','branch','otherBranch','year','sem','joined','semStart','minPct'];
+
+function fill(id, values, placeholder){
+  $(id).replaceChildren(new Option(placeholder, ''), ...values.map(v => new Option(v, v)));
+}
+function branches(){
+  $('otherCollegeBox').hidden = $('college').value !== OTHER;
+  fill('branch', [...(COLLEGES[$('college').value] || []), OTHER], 'Choose branch');
+  if ($('college').value === OTHER) $('branch').value = OTHER;
+  otherBranch();
+}
+function otherBranch(){ $('otherBranchBox').hidden = $('branch').value !== OTHER; }
+function semesters(){
+  const y = parseInt($('year').value, 10);
+  fill('sem', y ? ['Semester ' + (2*y-1), 'Semester ' + 2*y] : [], y ? 'Choose semester' : 'Choose year first');
+}
+fill('college', [...Object.keys(COLLEGES), OTHER], 'Choose college');
+fill('year', ['1st year','2nd year','3rd year','4th year'], 'Choose year');
+branches(); semesters();
+$('college').onchange = branches;
+$('branch').onchange = otherBranch;
+$('year').onchange = semesters;
+
+function load(){
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (!d) return;
+    FIELDS.forEach(id => {
+      $(id).value = d[id] || '';
+      if (id === 'college') branches();
+      if (id === 'year') semesters();
+    });
+    otherBranch();
+    $('save').textContent = 'Save changes';
+  } catch (e) {}
+}
+load();
+
+function show(profile){
+  $('auth').hidden = profile;
+  $('profile').hidden = !profile;
+  scrollTo(0, 0);
+}
+$('preview').onclick = () => {
+  if (mode === 'register' && !$('fullName').value) $('fullName').value = $('name').value.trim();
+  $('pmsg').textContent = '';
+  show(true);
+};
+$('leave').onclick = () => { setMode('login'); show(false); };
+
+$('pform').onsubmit = e => {
+  e.preventDefault();
+  const missing = FIELDS.find(id => !$(id).closest('[hidden]:not(#profile)') && !$(id).value.trim());
+  const pct = Number($('minPct').value);
+  let error = '';
+  if (missing) error = 'Fill in: ' + document.querySelector('label[for="' + missing + '"]').textContent + '.';
+  else if (!(pct >= 1 && pct <= 100)) error = 'Enter a percentage from 1 to 100.';
+  $('pmsg').className = error ? 'err' : '';
+  if (error) { $('pmsg').textContent = error; if (missing) $(missing).focus(); return; }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(FIELDS.map(id => [id, $(id).value.trim()]))));
+    $('pmsg').textContent = 'Profile saved in this browser. Required attendance: ' + pct + '%.';
+    $('save').textContent = 'Save changes';
+  } catch (err) {
+    $('pmsg').className = 'err';
+    $('pmsg').textContent = 'This browser blocked saving. Your details will be lost when you close the page.';
+  }
+};
+</script>
+</body>
+</html>
